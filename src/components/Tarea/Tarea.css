@@ -1,0 +1,87 @@
+.tarea {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+
+  background: #ffffff;
+  border: 1px solid #e5e7eb;
+  border-radius: 12px;
+
+  padding: 14px 16px;
+  margin-bottom: 12px;
+
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+  transition: all 0.2s ease;
+}
+
+.tarea:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 16px rgba(0, 0, 0, 0.08);
+}
+
+.tarea-content {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.tarea-texto {
+  margin: 0;
+  font-size: 16px;
+  font-weight: 600;
+  cursor: pointer;
+  color: #111827;
+  transition: color 0.2s ease;
+}
+
+.tarea-texto:hover {
+  color: #2563eb;
+}
+
+.tarea-estado {
+  margin: 0;
+  font-size: 13px;
+  color: #6b7280;
+}
+
+/* Estado completado */
+.tarea.completada .tarea-texto {
+  text-decoration: line-through;
+  color: #9ca3af;
+}
+
+.tarea.completada {
+  background: #f9fafb;
+  border-color: #e5e7eb;
+}
+
+/* Botón eliminar */
+.tarea-delete {
+  background: #ef4444;
+  color: white;
+
+  border: none;
+  border-radius: 8px;
+
+  padding: 8px 10px;
+  cursor: pointer;
+
+  font-size: 14px;
+
+  transition: all 0.2s ease;
+}
+
+.tarea-delete:hover {
+  background: #dc2626;
+  transform: scale(1.05);
+}
+
+.tarea-delete:active {
+  transform: scale(0.95);
+}
+
+body.dark .tarea {
+  background: #1e293b;
+  border: 1px solid #334155;
+  color: #e5e7eb;
+}

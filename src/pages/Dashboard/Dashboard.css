@@ -1,0 +1,115 @@
+.dashboard {
+  max-width: 800px;
+  margin: 40px auto;
+  padding: 20px;
+
+  transition: all 0.3s ease;
+}
+
+/* HEADER */
+.dashboard-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+
+  margin-bottom: 25px;
+  padding-bottom: 10px;
+
+  border-bottom: 1px solid #e5e7eb;
+}
+
+.dashboard-title {
+  font-size: 22px;
+  font-weight: 700;
+}
+
+/* HEADER ACTIONS */
+.header-actions {
+  display: flex;
+  gap: 10px;
+}
+
+/* BOTONES ICON */
+.icon-btn {
+  border: none;
+  background: transparent;
+  font-size: 18px;
+  cursor: pointer;
+
+  transition: transform 0.2s ease;
+}
+
+.icon-btn:hover {
+  transform: scale(1.1);
+}
+
+/* LOGOUT */
+.logout-btn {
+  background: #ef4444;
+  color: white;
+
+  border: none;
+  padding: 8px 12px;
+  border-radius: 8px;
+
+  cursor: pointer;
+
+  transition: all 0.2s ease;
+}
+
+.logout-btn:hover {
+  background: #dc2626;
+  transform: translateY(-1px);
+}
+
+/* STATES */
+.info-text {
+  color: #6b7280;
+  font-size: 14px;
+}
+
+.empty-text {
+  text-align: center;
+  color: #9ca3af;
+  padding: 30px;
+}
+
+/* ERROR */
+.error-box {
+  background: #fee2e2;
+  color: #991b1b;
+
+  padding: 10px;
+  border-radius: 8px;
+
+  margin-bottom: 15px;
+}
+
+/* LIST */
+.tareas-list {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+/* DARK MODE */
+body.dark .dashboard-header {
+  border-bottom: 1px solid #334155;
+}
+
+body.dark .dashboard-title {
+  color: #e5e7eb;
+}
+
+body.dark .info-text {
+  color: #94a3b8;
+}
+
+body.dark .empty-text {
+  color: #94a3b8;
+}
+
+body.dark .error-box {
+  background: #7f1d1d;
+  color: #fecaca;
+}

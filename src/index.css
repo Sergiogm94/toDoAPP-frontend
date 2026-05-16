@@ -1,0 +1,10 @@
+body {
+  background: #f3f4f6;
+  color: #111827;
+  transition: all 0.3s ease;
+}
+
+body.dark {
+  background: #0f172a;
+  color: #e5e7eb;
+}
