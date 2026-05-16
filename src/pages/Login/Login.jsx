@@ -2,6 +2,8 @@ import { useContext } from "react";
 import { useForm } from "react-hook-form";
 import { useNavigate } from "react-router-dom";
 
+import toast from "react-hot-toast";
+
 import { AuthContext } from "../../context/AuthContext";
 import { loginApi } from "../../services/authApi";
 
@@ -21,15 +23,30 @@ const Login = () => {
   const onSubmit = async (data) => {
 
     try {
-      const res = await loginApi(data.email, data.password);
+
+      const res = await loginApi(
+        data.email,
+        data.password
+      );
+
       const token = res.data.token;
 
+      // guardar auth global
       login(token);
 
+      // ✅ TOAST SUCCESS
+      toast.success("Bienvenido 🚀");
+
+      // redirect
       navigate("/tareas");
 
     } catch (error) {
+
       console.log("Error login:", error);
+
+      // ✅ TOAST ERROR
+      toast.error("Credenciales incorrectas");
+
     }
   };
 
@@ -38,10 +55,16 @@ const Login = () => {
 
       <div className="login-card">
 
-        <h1 className="login-title">🔐 Login</h1>
+        <h1 className="login-title">
+          🔐 Login
+        </h1>
 
-        <form className="login-form" onSubmit={handleSubmit(onSubmit)}>
+        <form
+          className="login-form"
+          onSubmit={handleSubmit(onSubmit)}
+        >
 
+          {/* EMAIL */}
           <input
             className="login-input"
             placeholder="Email"
@@ -49,10 +72,14 @@ const Login = () => {
               required: "El email es obligatorio"
             })}
           />
+
           {errors.email && (
-            <p className="error-text">{errors.email.message}</p>
+            <p className="error-text">
+              {errors.email.message}
+            </p>
           )}
 
+          {/* PASSWORD */}
           <input
             className="login-input"
             type="password"
@@ -65,16 +92,22 @@ const Login = () => {
               }
             })}
           />
+
           {errors.password && (
-            <p className="error-text">{errors.password.message}</p>
+            <p className="error-text">
+              {errors.password.message}
+            </p>
           )}
 
+          {/* BUTTON */}
           <button
             className="login-button"
             type="submit"
             disabled={isSubmitting}
           >
-            {isSubmitting ? "Entrando..." : "Entrar"}
+            {isSubmitting
+              ? "Entrando..."
+              : "Entrar"}
           </button>
 
         </form>

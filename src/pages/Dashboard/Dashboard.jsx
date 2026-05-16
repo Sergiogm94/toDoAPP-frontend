@@ -4,6 +4,8 @@ import { AuthContext } from "../../context/AuthContext";
 import Formulario from "../../components/Formulario/Formulario";
 import Tarea from "../../components/Tarea/Tarea";
 
+import toast from "react-hot-toast";
+
 import {
   obtenerTareasApi,
   crearTareaApi,
@@ -32,6 +34,9 @@ const Dashboard = ({ darkMode, setDarkMode }) => {
 
   const handleLogout = () => {
     logout();
+
+    toast.success("Sesión cerrada 👋");
+
     navigate("/");
   };
 
@@ -41,9 +46,13 @@ const Dashboard = ({ darkMode, setDarkMode }) => {
 
     try {
       const res = await obtenerTareasApi();
+
       setTareas(res.data.data || []);
+
     } catch (err) {
-      setError("Error cargando tareas");
+
+      toast.error("Error cargando tareas");
+
     } finally {
       setLoading(false);
     }
@@ -53,47 +62,91 @@ const Dashboard = ({ darkMode, setDarkMode }) => {
     setCreating(true);
 
     try {
+
       const res = await crearTareaApi(texto);
-      setTareas(prev => [...prev, res.data.data]);
+
+      setTareas(prev => [
+        ...prev,
+        res.data.data
+      ]);
+
+      // ✅ TOAST SUCCESS
+      toast.success("Tarea creada 🚀");
+
     } catch (err) {
-      setError("Error creando tarea");
+
+      toast.error("Error creando tarea");
+
     } finally {
       setCreating(false);
     }
   };
 
   const toggleTarea = async (id) => {
+
     const tarea = tareas.find(t => t.id === id);
+
     const updated = !tarea.completada;
 
+    // UI optimista
     setTareas(prev =>
       prev.map(t =>
-        t.id === id ? { ...t, completada: updated } : t
+        t.id === id
+          ? { ...t, completada: updated }
+          : t
       )
     );
 
     try {
-      await actualizarTareaApi(id, { completada: updated });
+
+      await actualizarTareaApi(id, {
+        completada: updated
+      });
+
+      // ✅ TOAST SUCCESS
+      toast.success(
+        updated
+          ? "Tarea completada ✅"
+          : "Tarea pendiente ⏳"
+      );
+
     } catch (err) {
+
+      // rollback
       setTareas(prev =>
         prev.map(t =>
-          t.id === id ? { ...t, completada: !updated } : t
+          t.id === id
+            ? { ...t, completada: !updated }
+            : t
         )
       );
-      setError("Error actualizando tarea");
+
+      toast.error("Error actualizando tarea");
     }
   };
 
   const eliminarTarea = async (id) => {
+
     const prevState = tareas;
 
-    setTareas(prev => prev.filter(t => t.id !== id));
+    // UI optimista
+    setTareas(prev =>
+      prev.filter(t => t.id !== id)
+    );
 
     try {
+
       await eliminarTareaApi(id);
+
+      // ✅ TOAST SUCCESS
+      toast.success("Tarea eliminada 🗑️");
+
     } catch (err) {
+
+      // rollback
       setTareas(prevState);
-      setError("Error eliminando tarea");
+
+      toast.error("Error eliminando tarea");
     }
   };
 
@@ -103,7 +156,9 @@ const Dashboard = ({ darkMode, setDarkMode }) => {
       {/* HEADER */}
       <div className="dashboard-header">
 
-        <h1 className="dashboard-title">📝 Mis Tareas</h1>
+        <h1 className="dashboard-title">
+          📝 Mis Tareas
+        </h1>
 
         <div className="header-actions">
 
@@ -116,7 +171,10 @@ const Dashboard = ({ darkMode, setDarkMode }) => {
           </button>
 
           {/* LOGOUT */}
-          <button className="logout-btn" onClick={handleLogout}>
+          <button
+            className="logout-btn"
+            onClick={handleLogout}
+          >
             Logout
           </button>
 
@@ -124,7 +182,7 @@ const Dashboard = ({ darkMode, setDarkMode }) => {
 
       </div>
 
-      {/* ERROR */}
+      {/* ERROR VISUAL */}
       {error && (
         <div className="error-box">
           {error}
@@ -136,11 +194,15 @@ const Dashboard = ({ darkMode, setDarkMode }) => {
 
       {/* LOADING */}
       {creating && (
-        <p className="info-text">Creando tarea...</p>
+        <p className="info-text">
+          Creando tarea...
+        </p>
       )}
 
       {loading && (
-        <p className="info-text">Cargando tareas...</p>
+        <p className="info-text">
+          Cargando tareas...
+        </p>
       )}
 
       {/* EMPTY */}
@@ -152,6 +214,7 @@ const Dashboard = ({ darkMode, setDarkMode }) => {
 
       {/* LIST */}
       <div className="tareas-list">
+
         {tareas.map(t => (
           <Tarea
             key={t.id}
@@ -160,6 +223,7 @@ const Dashboard = ({ darkMode, setDarkMode }) => {
             onDelete={eliminarTarea}
           />
         ))}
+
       </div>
 
     </div>

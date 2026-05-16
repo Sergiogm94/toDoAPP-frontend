@@ -3,6 +3,7 @@ import Dashboard from "./pages/Dashboard/Dashboard";
 import PrivateRoute from "./routes/PrivateRoute";
 import {useState, useEffect} from "react";
 import { Routes, Route } from "react-router-dom";
+import Navbar from "./components/NavBar/NavBar";
 
 function App() {
 
@@ -12,6 +13,9 @@ function App() {
     document.body.className = darkMode ? "dark" : "";
   }, [darkMode]);
   return (
+
+     <>
+      <Navbar darkMode={darkMode} setDarkMode={setDarkMode} />
     <Routes>
 
       {/* auth unificado */}
@@ -30,6 +34,7 @@ function App() {
       />
 
     </Routes>
+    </>
   );
 }
 

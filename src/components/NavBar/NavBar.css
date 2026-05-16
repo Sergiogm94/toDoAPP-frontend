@@ -1,0 +1,198 @@
+.navbar {
+  position: sticky;
+  top: 0;
+
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+
+  padding: 12px 20px;
+
+  background: white;
+
+  border-bottom: 1px solid #e5e7eb;
+
+  z-index: 1000;
+}
+
+/* =========================
+   BRAND
+========================= */
+.navbar-brand {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+
+  font-weight: 700;
+  font-size: 18px;
+  color: #111827;
+
+  cursor: pointer;
+}
+
+/* =========================
+   LINKS
+========================= */
+.navbar-links button {
+  background: transparent;
+  border: none;
+
+  cursor: pointer;
+
+  font-weight: 600;
+  color: #374151;
+
+  padding: 6px 10px;
+  border-radius: 8px;
+
+  transition: background 0.2s;
+}
+
+.navbar-links button:hover {
+  background: #f3f4f6;
+}
+
+/* =========================
+   ACTIONS
+========================= */
+.navbar-actions {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+/* ICON BUTTON (dark mode) */
+.icon-btn {
+  border: none;
+  background: rgba(0,0,0,0.05);
+
+  width: 36px;
+  height: 36px;
+
+  border-radius: 10px;
+
+  cursor: pointer;
+
+  transition: all 0.2s ease;
+}
+
+.icon-btn:hover {
+  background: rgba(0,0,0,0.08);
+}
+
+/* =========================
+   USER INFO (NUEVO)
+========================= */
+.navbar-user {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+
+  padding: 4px 10px;
+
+  border-radius: 12px;
+
+  background: #f3f4f6;
+}
+
+.navbar-avatar {
+  width: 32px;
+  height: 32px;
+
+  border-radius: 50%;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  font-weight: 700;
+  font-size: 14px;
+
+  color: white;
+
+  background: linear-gradient(135deg, #6366f1, #8b5cf6);
+}
+
+.navbar-email {
+  font-size: 13px;
+  font-weight: 500;
+
+  color: #374151;
+
+  max-width: 140px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* =========================
+   LOGIN / LOGOUT
+========================= */
+.logout-btn {
+  border: none;
+  background: #ef4444;
+
+  color: white;
+  font-weight: 600;
+
+  padding: 6px 12px;
+
+  border-radius: 8px;
+
+  cursor: pointer;
+
+  transition: all 0.2s ease;
+}
+
+.logout-btn:hover {
+  background: #dc2626;
+  transform: translateY(-1px);
+}
+
+/* =========================
+   DARK MODE
+========================= */
+body.dark .navbar {
+  background: #0f172a;
+  border-bottom: 1px solid #1e293b;
+}
+
+body.dark .navbar-brand {
+  color: #e5e7eb;
+}
+
+body.dark .navbar-links button {
+  color: #cbd5e1;
+}
+
+body.dark .navbar-links button:hover {
+  background: #1e293b;
+}
+
+/* ICON BUTTON */
+body.dark .icon-btn {
+  background: rgba(255,255,255,0.05);
+}
+
+body.dark .icon-btn:hover {
+  background: rgba(255,255,255,0.1);
+}
+
+/* USER DARK MODE */
+body.dark .navbar-user {
+  background: #1e293b;
+}
+
+body.dark .navbar-email {
+  color: #cbd5e1;
+}
+
+/* LOGOUT en dark mode */
+body.dark .logout-btn {
+  background: #f87171;
+  color: #0f172a;
+}
+
+body.dark .logout-btn:hover {
+  background: #fb7185;
+}

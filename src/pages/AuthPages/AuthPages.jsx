@@ -14,12 +14,28 @@ const AuthPage = ({ darkMode, setDarkMode }) => {
 
       <div className="auth-card">
 
-        {/* HEADER */}
-        <div className="auth-header">
+        {/* 🔥 HEADER PRO */}
+        <div className="auth-topbar">
 
-          <h1 className="auth-title">🔐 Bienvenido</h1>
+          <div className="auth-brand">
 
-          {/* DARK MODE TOGGLE */}
+            <div className="auth-logo">
+              🧠
+            </div>
+
+            <div>
+              <h1 className="auth-appname">
+                TaskFlow
+              </h1>
+
+              <p className="auth-subtitle">
+                Organiza tus tareas como un pro
+              </p>
+            </div>
+
+          </div>
+
+          {/* DARK MODE */}
           <button
             className="dark-toggle"
             onClick={() => setDarkMode(!darkMode)}
@@ -29,19 +45,21 @@ const AuthPage = ({ darkMode, setDarkMode }) => {
 
         </div>
 
-        {/* TOGGLE LOGIN / REGISTER */}
+        {/* 🔥 TOGGLE ANIMADO (iOS STYLE) */}
         <div className="auth-toggle">
+
+          <div className={`auth-slider ${isLogin ? "left" : "right"}`}></div>
 
           <button
             onClick={() => setIsLogin(true)}
-            className={`auth-toggle-btn ${isLogin ? "active" : ""}`}
+            className="auth-toggle-btn"
           >
             Login
           </button>
 
           <button
             onClick={() => setIsLogin(false)}
-            className={`auth-toggle-btn ${!isLogin ? "active" : ""}`}
+            className="auth-toggle-btn"
           >
             Register
           </button>
